@@ -18,7 +18,7 @@ from langchain_pinecone import PineconeVectorStore
 load_dotenv()
 
 MY_OPENAI_KEY = os.getenv("OPENAI_API_KEY")
-MY_BASE_URL = os.getenv("OPENAI_BASE_URL")
+MY_BASE_URL = os.getenv("OPENAI_API_BASE_URL")
 MY_PINECONE_KEY = os.getenv("PINECONE_API_KEY")
 
 # Check if keys are missing
@@ -67,7 +67,8 @@ def get_stats():
     return {
         "chunk_size": CHUNK_SIZE,
         "overlap_ratio": OVERLAP_RATIO,
-        "top_k": TOP_K
+        "top_k": TOP_K,
+        "temp": MY_BASE_URL
     }
 
 @app.post("/api/prompt")
