@@ -7,7 +7,7 @@ from api.prompt import SYS_PROMPT
 
 
 def handler(request):
-    return {"status": "ok"}
+    return {"status": "ok"} 
 
 def processe_query(user_question, vectorstore, chat_model, score_threshold=0.45, top_k=20):
     # A. Retrieve Context
