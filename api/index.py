@@ -7,32 +7,7 @@ from api.prompt import SYS_PROMPT
 
 
 def handler(request):
-    body = request.json()
-    question = body.get("question")
-
-    if not question:
-        return {"error": "question is required"}, 400
-
-    embeddings = OpenAIEmbeddings(
-        model=os.environ["EMBEDDING_MODEL"],
-        api_key=os.environ["OPENAI_API_KEY"],
-        base_url=os.environ.get("OPENAI_API_BASE_URL")
-    )
-
-    vectorstore = PineconeVectorStore(
-        index_name=os.environ["PINECONE_INDEX_NAME"],
-        embedding=embeddings,
-        pinecone_api_key=os.environ["PINECONE_API_KEY"]
-    )
-
-    chat_model = ChatOpenAI(
-        model=os.environ["CHAT_MODEL_NAME"],
-        api_key=os.environ["OPENAI_API_KEY"],
-        base_url=os.environ.get("OPENAI_API_BASE_URL")
-    )
-
-    result = processe_query(question, vectorstore, chat_model)
-    return result
+    return {"status": "ok"}
 
 def processe_query(user_question, vectorstore, chat_model, score_threshold=0.45, top_k=20):
     # A. Retrieve Context
