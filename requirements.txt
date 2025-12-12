@@ -1,5 +1,9 @@
-langchain
+fastapi
+uvicorn
+pydantic
 langchain-openai
 langchain-pinecone
+langchain-core
 pinecone-client
-tiktoken
+openai
+python-dotenv
