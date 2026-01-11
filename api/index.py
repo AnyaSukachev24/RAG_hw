@@ -32,7 +32,7 @@ GEN_MODEL = os.getenv("CHAT_MODEL_NAME", "RPRTHPB-gpt-5-mini")
 
 CHUNK_SIZE = 1024
 OVERLAP_RATIO = 0.2
-TOP_K = 5
+TOP_K = 10
 
 app = FastAPI()
 
@@ -67,8 +67,7 @@ def get_stats():
     return {
         "chunk_size": CHUNK_SIZE,
         "overlap_ratio": OVERLAP_RATIO,
-        "top_k": TOP_K,
-        "temp": MY_BASE_URL
+        "top_k": TOP_K
     }
 
 @app.post("/api/prompt")

@@ -2,8 +2,7 @@ import requests
 import json
 
 # Your LIVE Production URL
-# I copied this from the output you just shared
-APP_URL = "https://rag-n47kebcvm-anyas-projects-7c8c46ed.vercel.app"
+APP_URL = "https://my-rag-app-iota.vercel.app"
 
 print(f"Testing App at: {APP_URL}")
 
@@ -17,7 +16,7 @@ except Exception as e:
 
 # --- TEST 2: Ask a Question (POST /api/prompt) ---
 query_payload = {
-    "question": "What is the talk about fear?"
+    "question": "Find a TED talk where the speaker talks about technology improving people’s lives. Provide the title and a short summary of the key idea"
 }
 
 try:
