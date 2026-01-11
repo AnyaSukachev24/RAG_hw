@@ -15,8 +15,9 @@ except Exception as e:
     print("\n❌ /api/stats Failed:", e)
 
 # --- TEST 2: Ask a Question (POST /api/prompt) ---
+user_question = input("\n📝 Enter your question: ")
 query_payload = {
-    "question": "Find a TED talk where the speaker talks about technology improving people’s lives. Provide the title and a short summary of the key idea"
+    "question": user_question
 }
 
 try:
